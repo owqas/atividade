@@ -1,0 +1,46 @@
+import numpy as np
+from sklearn.neural_network import MLPRegressor
+import matplotlib.pyplot as plt
+
+# Dados de treino (convertendo piso em valores numéricos)
+dados_treino = [
+    {"piso": 2, "poeira": 2, "obstaculos": 0, "potencia": 1, "velocidade": 3},
+    {"piso": 1, "poeira": 8, "obstaculos": 2, "potencia": 3, "velocidade": 1},
+    {"piso": 3, "poeira": 5, "obstaculos": 4, "potencia": 2, "velocidade": 1},
+    {"piso": 2, "poeira": 1, "obstaculos": 1, "potencia": 1, "velocidade": 4},
+    {"piso": 1, "poeira": 9, "obstaculos": 3, "potencia": 3, "velocidade": 2},
+    {"piso": 3, "poeira": 6, "obstaculos": 0, "potencia": 2, "velocidade": 3},
+    {"piso": 2, "poeira": 3, "obstaculos": 2, "potencia": 1, "velocidade": 2},
+    {"piso": 1, "poeira": 7, "obstaculos": 1, "potencia": 3, "velocidade": 1},
+    {"piso": 3, "poeira": 4, "obstaculos": 3, "potencia": 2, "velocidade": 4},
+    {"piso": 2, "poeira": 0, "obstaculos": 0, "potencia": 1, "velocidade": 5}
+]
+
+# Preparar X (entradas) e y (saídas)
+X = np.array([[d["piso"], d["poeira"], d["obstaculos"]] for d in dados_treino])
+y = np.array([[d["potencia"], d["velocidade"]] for d in dados_treino])
+
+# Criar modelo Perceptron (MLP simples)
+mlp = MLPRegressor(hidden_layer_sizes=(5,), activation='logistic', max_iter=1000, random_state=42)
+
+# Treinar
+mlp.fit(X, y)
+
+# Avaliar predições
+predicoes = mlp.predict(X)
+print("Predições:\n", np.round(predicoes))
+print("Reais:\n", y)
+
+# Gráfico de erro
+loss_curve = mlp.loss_curve_
+plt.plot(loss_curve)
+plt.title("Evolução do Erro no Treinamento")
+plt.xlabel("Épocas")
+plt.ylabel("Erro")
+plt.show()
+
+# Exemplo de uso
+entrada = np.array([[2, 4, 2]])  # Piso cerâmica, poeira 4, obstáculo 2m
+saida = mlp.predict(entrada)
+print("Entrada:", entrada)
+print("Saída prevista (potência, velocidade):", np.round(saida))
